@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+body{margin:0;overflow:hidden;background:#0b1630;font-family:sans-serif;user-select:none;touch-action:none}
+canvas{display:block;touch-action:none}
+.bar{position:fixed;display:flex;gap:6px;left:50%;transform:translateX(-50%);white-space:nowrap}
+button{border:1px solid #6fe3ff;background:#0b1630cc;color:#fff;border-radius:12px;padding:9px 11px;font-size:15px;box-shadow:0 0 9px #6fe3ff88}
+button:active{transform:scale(.92);box-shadow:0 0 18px #6fe3ff}
+#joy{position:fixed;left:22px;bottom:70px;width:110px;height:110px;border-radius:50%;border:2px solid #fff8;background:#0004;touch-action:none}
+#dot{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#fff;pointer-events:none}
+#err{position:fixed;direction:rtl;z-index:5;pointer-events:none;top:45%;width:100%;text-align:center;color:#fff}
+#cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:26px;pointer-events:none;text-shadow:0 0 4px #000}#eye,#jump{position:fixed;right:18px;touch-action:none}#jump{bottom:120px}#eye{bottom:178px}
+#fps{position:fixed;left:8px;top:40%;color:#6fe3ff;font-size:12px;pointer-events:none}
+body.film .bar,body.film #joy,body.film #jump,body.film #eye,body.film #cross,body.film #fps,body.film #filmBtn,body.film .tool{display:none}body.film #stopBtn{display:block!important}
+.bar{display:none}body.build .bar{display:flex}#cross{pointer-events:auto!important;padding:14px 20px;cursor:pointer}body.build #cross{color:#6fe3ff}
+</style></head><body>
+<button id="filmBtn" style="position:fixed;top:8px;left:50%;transform:translateX(-50%)">🎬 صوّر المشهد</button><button id="stopBtn" style="position:fixed;top:8px;left:8px;opacity:.35;display:none">⏹</button>
+<div class="bar" style="bottom:8px">
+<button data-add="house">🏠 بيت</button><button data-add="tree">🌳 سنديان</button><button data-add="big">🌲 سنديان كبير</button><button data-add="birch">🤍 بتولا</button><button data-add="autumn">🍂 خريفي</button><button data-add="rock">🪨 صخرة</button><button data-add="flower">🌸 زهرة</button><button data-add="bush">🌿 عشب</button><button id="undo">↩️ تراجع</button></div>
+<div id="cross" role="button" aria-label="إظهار أزرار البناء">+</div><button id="eye">👁️ المنظور</button><button id="jump">⤴️ قفز</button>
+<div id="fps"></div>
+<div id="joy"><div id="dot"></div></div><div id="err"></div>
+<script>function fail(m){document.getElementById('err').textContent=m}
+addEventListener('error',e=>fail('خطأ: '+(e.message||'تعذر تحميل ملف')+' '+(e.lineno||'')),true);</script><!--SCRIPTS-->
+</body></html>

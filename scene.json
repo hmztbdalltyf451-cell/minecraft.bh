@@ -1,0 +1,4 @@
+{"duration":12,"rain":false,
+ "build":[],
+ "actors":[{"id":"me","skin":"me","at":[0,12],"yaw":0,"do":[[0,"walk",[0,6]],[3,"wave",0],[5,"emote","love"],[7,"angry"],[9,"cry"]]}],
+ "camera":[{"to":12,"pos":[3,3.2,13],"end":[2,3,11],"look":"me"}]}
